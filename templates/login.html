@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} - Sistem Inventaris{% endblock %}
+{% block content %}
+<section class="login">
+  <h1 class="login-title">Sistem Inventaris</h1>
+  <p class="login-portal">{{ title }}</p>
+  <p class="muted">{{ hint }}</p>
+  {% if error %}<div class="alert alert-error" role="alert">{{ error }}</div>{% endif %}
+  <form method="post" action="{{ action }}" class="panel form" autocomplete="off">
+    <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+    <div class="field">
+      <label for="username">Username</label>
+      <input id="username" name="username" type="text" maxlength="64" value="{{ username }}" required autofocus autocomplete="username">
+    </div>
+    <div class="field">
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" maxlength="256" required autocomplete="current-password">
+    </div>
+    <button type="submit" class="btn btn-primary btn-block">Masuk</button>
+  </form>
+  <p class="login-switch"><a href="{{ other_url }}">{{ other_label }}</a></p>
+</section>
+{% endblock %}

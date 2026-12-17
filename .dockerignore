@@ -1,0 +1,29 @@
+# Rahasia dan konfigurasi lokal
+.env
+.env.*
+!.env.example
+
+# Database dan data runtime
+*.db
+*.sqlite
+*.sqlite3
+data/
+
+# Cache dan artefak Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Repositori dan editor
+.git/
+.gitignore
+.vscode/
+.idea/
+
+# Berkas yang tidak dibutuhkan di image
+Dockerfile
+.dockerignore
+*.md
+tests/

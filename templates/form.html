@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}{% if mode == 'edit' %}Ubah barang{% else %}Tambah barang{% endif %} - Sistem Inventaris{% endblock %}
+{% block content %}
+{% set action = url_for('admin_edit', barang_id=barang_id) if mode == 'edit' else url_for('admin_tambah') %}
+<div class="page-head">
+  <h1>{% if mode == 'edit' %}Ubah barang{% else %}Tambah barang{% endif %}</h1>
+</div>
+
+{% if errors %}<div class="alert alert-error" role="alert">Data belum dapat disimpan. Periksa isian yang ditandai.</div>{% endif %}
+
+<form method="post" action="{{ action }}" class="panel form form-wide" novalidate>
+  <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+
+  <div class="field {% if errors.kode %}has-error{% endif %}">
+    <label for="kode">Kode barang</label>
+    <input id="kode" name="kode" type="text" class="num" maxlength="32" value="{{ values.kode or '' }}" required>
+    {% if errors.kode %}<div class="field-error">{{ errors.kode }}</div>{% endif %}
+  </div>
+
+  <div class="field {% if errors.nama %}has-error{% endif %}">
+    <label for="nama">Nama barang</label>
+    <input id="nama" name="nama" type="text" maxlength="100" value="{{ values.nama or '' }}" required>
+    {% if errors.nama %}<div class="field-error">{{ errors.nama }}</div>{% endif %}
+  </div>
+
+  <div class="field {% if errors.kategori %}has-error{% endif %}">
+    <label for="kategori">Kategori</label>
+    <input id="kategori" name="kategori" type="text" maxlength="50" value="{{ values.kategori or '' }}" required>
+    {% if errors.kategori %}<div class="field-error">{{ errors.kategori }}</div>{% endif %}
+  </div>
+
+  <div class="field {% if errors.lokasi %}has-error{% endif %}">
+    <label for="lokasi">Lokasi penyimpanan</label>
+    <input id="lokasi" name="lokasi" type="text" maxlength="100" value="{{ values.lokasi or '' }}" required>
+    {% if errors.lokasi %}<div class="field-error">{{ errors.lokasi }}</div>{% endif %}
+  </div>
+
+  <div class="field-row">
+    <div class="field {% if errors.stok %}has-error{% endif %}">
+      <label for="stok">Stok</label>
+      <input id="stok" name="stok" type="text" inputmode="numeric" class="num" maxlength="7" value="{{ values.stok if values.stok is not none else '' }}" required>
+      {% if errors.stok %}<div class="field-error">{{ errors.stok }}</div>{% endif %}
+    </div>
+    <div class="field {% if errors.stok_minimum %}has-error{% endif %}">
+      <label for="stok_minimum">Stok minimum</label>
+      <input id="stok_minimum" name="stok_minimum" type="text" inputmode="numeric" class="num" maxlength="7" value="{{ values.stok_minimum if values.stok_minimum is not none else '' }}" required>
+      {% if errors.stok_minimum %}<div class="field-error">{{ errors.stok_minimum }}</div>{% endif %}
+    </div>
+  </div>
+
+  <div class="form-actions">
+    <a class="btn" href="{{ url_for('admin_dashboard') }}">Batal</a>
+    <button type="submit" class="btn btn-primary">Simpan</button>
+  </div>
+</form>
+{% endblock %}

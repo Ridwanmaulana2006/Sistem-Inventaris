@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ code }} {{ title }} - Sistem Inventaris{% endblock %}
+{% block content %}
+<section class="denied panel">
+  <div class="denied-code num">{{ code }}</div>
+  <h1>{{ title }}</h1>
+  <p>{{ message }}</p>
+  <a class="btn btn-primary" href="{{ url_for('dashboard') }}">Kembali ke dashboard</a>
+</section>
+{% endblock %}

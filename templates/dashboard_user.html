@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}Dashboard user - Sistem Inventaris{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>Dashboard inventaris</h1>
+</div>
+
+<section class="metrics" aria-label="Ringkasan">
+  <div class="metric">
+    <div class="metric-label">Jenis barang</div>
+    <div class="metric-value num">{{ metrics['jenis'] }}</div>
+  </div>
+  <div class="metric">
+    <div class="metric-label">Total unit stok</div>
+    <div class="metric-value num">{{ metrics['unit'] }}</div>
+  </div>
+  <div class="metric">
+    <div class="metric-label">Kategori</div>
+    <div class="metric-value num">{{ metrics['kategori'] }}</div>
+  </div>
+  <div class="metric">
+    <div class="metric-label">Stok di bawah minimum</div>
+    <div class="metric-value num {% if metrics['menipis'] %}text-danger{% endif %}">{{ metrics['menipis'] }}</div>
+  </div>
+</section>
+
+<form method="get" action="{{ url_for('user_dashboard') }}" class="filter panel">
+  <div class="field field-grow">
+    <label for="q">Pencarian</label>
+    <input id="q" name="q" type="search" maxlength="100" value="{{ q }}" placeholder="Kode, nama, atau lokasi">
+  </div>
+  <div class="field">
+    <label for="kategori">Kategori</label>
+    <select id="kategori" name="kategori">
+      <option value="">Semua kategori</option>
+      {% for c in categories %}
+      <option value="{{ c }}" {% if c == kategori %}selected{% endif %}>{{ c }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="filter-actions">
+    <button type="submit" class="btn btn-primary">Terapkan</button>
+    <a class="btn" href="{{ url_for('user_dashboard') }}">Reset</a>
+  </div>
+</form>
+
+<p class="result-count muted">Menampilkan <span class="num">{{ items|length }}</span> dari <span class="num">{{ metrics['jenis'] }}</span> barang</p>
+
+<div class="table-wrap panel">
+  <table>
+    <thead>
+      <tr>
+        <th>Kode</th>
+        <th>Nama barang</th>
+        <th>Kategori</th>
+        <th>Lokasi</th>
+        <th class="right">Stok</th>
+        <th class="right">Minimum</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in items %}
+      <tr>
+        <td class="num">{{ item['kode'] }}</td>
+        <td>{{ item['nama'] }}</td>
+        <td>{{ item['kategori'] }}</td>
+        <td>{{ item['lokasi'] }}</td>
+        <td class="right num">{{ item['stok'] }}</td>
+        <td class="right num muted">{{ item['stok_minimum'] }}</td>
+        <td>
+          {% if item['stok'] <= item['stok_minimum'] %}<span class="text-danger">Di bawah minimum</span>
+          {% else %}<span class="muted">Cukup</span>{% endif %}
+        </td>
+      </tr>
+      {% else %}
+      <tr>
+        <td colspan="7" class="empty">
+          Tidak ada barang yang cocok dengan pencarian atau kategori ini. Ubah kata kunci atau pilih Reset.
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

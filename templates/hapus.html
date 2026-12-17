@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Hapus barang - Sistem Inventaris{% endblock %}
+{% block content %}
+<div class="page-head"><h1>Hapus barang</h1></div>
+<form method="post" action="{{ url_for('admin_hapus', barang_id=item['id']) }}" class="panel form form-wide">
+  <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+  <p>Barang berikut akan dihapus permanen dan tidak dapat dikembalikan.</p>
+  <dl class="detail">
+    <dt>Kode</dt><dd class="num">{{ item['kode'] }}</dd>
+    <dt>Nama</dt><dd>{{ item['nama'] }}</dd>
+  </dl>
+  <div class="form-actions">
+    <a class="btn" href="{{ url_for('admin_dashboard') }}">Batal</a>
+    <button type="submit" class="btn btn-danger">Hapus permanen</button>
+  </div>
+</form>
+{% endblock %}

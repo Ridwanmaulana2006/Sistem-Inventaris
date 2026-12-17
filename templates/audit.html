@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}Log audit - Sistem Inventaris{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>Log audit keamanan</h1>
+  <a class="btn" href="{{ url_for('admin_dashboard') }}">Kembali ke dashboard</a>
+</div>
+
+{% if utuh %}
+<div class="alert alert-ok" role="status">Rantai log utuh. <span class="num">{{ jumlah }}</span> entri terverifikasi.</div>
+{% else %}
+<div class="alert alert-error" role="alert">Rantai log terputus pada entri <span class="num">#{{ id_rusak }}</span>. Entri tersebut atau entri sebelumnya kemungkinan diubah atau dihapus di luar aplikasi.</div>
+{% endif %}
+
+<form method="get" action="{{ url_for('admin_audit') }}" class="filter panel">
+  <div class="field">
+    <label for="event">Jenis peristiwa</label>
+    <select id="event" name="event">
+      <option value="">Semua peristiwa</option>
+      {% for e in events %}
+      <option value="{{ e }}" {% if e == event %}selected{% endif %}>{{ e }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="field field-grow">
+    <label for="q">Pencarian</label>
+    <input id="q" name="q" type="search" maxlength="64" value="{{ q }}" placeholder="Username, alamat IP, atau detail">
+  </div>
+  <div class="filter-actions">
+    <button type="submit" class="btn btn-primary">Terapkan</button>
+    <a class="btn" href="{{ url_for('admin_audit') }}">Reset</a>
+  </div>
+</form>
+
+<p class="result-count muted"><span class="num">{{ total }}</span> entri, terbaru di atas. Waktu dalam UTC.</p>
+
+<div class="table-wrap panel">
+  <table>
+    <thead>
+      <tr>
+        <th class="right">ID</th>
+        <th>Waktu (UTC)</th>
+        <th>Peristiwa</th>
+        <th>Username</th>
+        <th>Role</th>
+        <th>IP</th>
+        <th>Permintaan</th>
+        <th>Detail</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for r in rows %}
+      <tr>
+        <td class="right num muted">{{ r['id'] }}</td>
+        <td class="num">{{ r['waktu'] }}</td>
+        <td class="num {% if r['tingkat'] != 'INFO' %}text-danger{% endif %}">{{ r['event'] }}</td>
+        <td>{{ r['username'] }}</td>
+        <td>{{ r['role'] }}</td>
+        <td class="num">{{ r['ip'] }}</td>
+        <td class="num">{{ r['metode'] }} {{ r['path'] }}</td>
+        <td class="wrap">{{ r['detail'] }}</td>
+      </tr>
+      {% else %}
+      <tr><td colspan="8" class="empty">Tidak ada entri yang cocok dengan filter ini.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{% if hal > 1 or ada_berikutnya %}
+<nav class="pager" aria-label="Halaman">
+  {% if hal > 1 %}<a class="btn btn-small" href="{{ url_for('admin_audit', event=event, q=q, hal=hal - 1) }}">Sebelumnya</a>{% endif %}
+  <span class="muted">Halaman <span class="num">{{ hal }}</span></span>
+  {% if ada_berikutnya %}<a class="btn btn-small" href="{{ url_for('admin_audit', event=event, q=q, hal=hal + 1) }}">Berikutnya</a>{% endif %}
+</nav>
+{% endif %}
+{% endblock %}
